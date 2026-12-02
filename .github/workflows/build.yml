@@ -1,4 +1,3 @@
-
 name: Build APK
 
 on:
@@ -25,12 +24,12 @@ jobs:
         with:
           gradle-version: 8.10.2
 
-      - name: Extract Phase 3C
+      - name: Extract Warrior Studio
         run: |
-          ZIP="ZynexStudio-phase3c (1).zip"
+          ZIP=$(ls Warrior*.zip 2>/dev/null | head -n 1)
 
-          if [ ! -f "$ZIP" ]; then
-            echo "Phase 3C ZIP not found!"
+          if [ -z "$ZIP" ]; then
+            echo "Warrior Studio ZIP not found in repo root!"
             exit 1
           fi
 
@@ -47,12 +46,12 @@ jobs:
           PROJECT_DIR=$(dirname "$PROJECT_FILE")
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
-      - name: Build Phase 3C APK
+      - name: Build Warrior Studio APK
         run: |
           gradle -p "$PROJECT_DIR" assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ZynexStudio-Phase3C-apk
+          name: WarriorStudio-apk
           path: extracted/**/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error

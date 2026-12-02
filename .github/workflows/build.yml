@@ -27,7 +27,7 @@ jobs:
 
       - name: Extract Phase 3C
         run: |
-          ZIP="ZynexStudio-phase3c.zip"
+          ZIP="ZynexStudio-phase3c (1).zip"
 
           if [ ! -f "$ZIP" ]; then
             echo "Phase 3C ZIP not found!"
